@@ -2,13 +2,18 @@
   "name": "whatsapp-chatbot-bulk-workspace",
   "version": "1.0.0",
   "private": true,
+  "workspaces": [
+    "backend",
+    "frontend",
+    "desktop"
+  ],
   "scripts": {
-    "dev:backend": "pnpm --filter backend dev",
-    "dev:frontend": "pnpm --filter frontend dev",
-    "dev:desktop": "pnpm --filter desktop dev",
-    "build:frontend": "pnpm --filter frontend build",
-    "start": "pnpm build:frontend && pnpm dev:desktop",
-    "dist": "pnpm build:frontend && pnpm --filter desktop dist"
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "dev:desktop": "npm run dev --workspace=desktop",
+    "build:frontend": "npm run build --workspace=frontend",
+    "start": "npm run build:frontend && npm run dev --workspace=desktop",
+    "dist": "npm run build:frontend && npm run dist --workspace=desktop"
   },
   "devDependencies": {
     "electron": "^31.7.7"
