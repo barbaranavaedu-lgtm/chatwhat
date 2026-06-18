@@ -47,7 +47,8 @@ function startBackend() {
       NODE_ENV: 'production',
       USER_DATA_PATH: userDataPath
     },
-    stdio: 'pipe'
+    stdio: 'pipe',
+    sandbox: false
   });
 
   if (backendProcess.stdout) {
