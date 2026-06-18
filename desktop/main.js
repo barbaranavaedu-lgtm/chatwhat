@@ -1,4 +1,5 @@
-const { app, BrowserWindow, utilityProcess } = require('electron');
+const { app, BrowserWindow } = require('electron');
+const { fork } = require('child_process');
 const path = require('path');
 const http = require('http');
 const fs = require('fs');
@@ -39,16 +40,15 @@ function startBackend() {
   const logStream = fs.createWriteStream(logFile, { flags: 'a' });
   logStream.write(`\n--- Starting Backend: ${new Date().toISOString()} ---\n`);
 
-  // Start the backend server as an Electron utilityProcess (more reliable for ESM and packaged node files)
-  backendProcess = utilityProcess.fork(backendPath, [], {
+  // Start the backend server as a standard Node child process
+  backendProcess = fork(backendPath, [], {
     cwd: backendCwd,
     env: { 
       ...process.env, 
       NODE_ENV: 'production',
       USER_DATA_PATH: userDataPath
     },
-    stdio: 'pipe',
-    sandbox: false
+    stdio: 'pipe'
   });
 
   if (backendProcess.stdout) {
