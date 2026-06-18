@@ -17,12 +17,17 @@ let backendProcess;
 
 function startBackend() {
   const isPackaged = app.isPackaged;
-  const backendPath = isPackaged 
+  let backendPath = isPackaged 
     ? path.join(__dirname, 'backend/server.js')
     : path.join(__dirname, '../backend/server.js');
-  const backendCwd = isPackaged
+  let backendCwd = isPackaged
     ? path.join(__dirname, 'backend')
     : path.join(__dirname, '../backend');
+
+  if (isPackaged) {
+    backendPath = backendPath.replace('app.asar', 'app.asar.unpacked');
+    backendCwd = backendCwd.replace('app.asar', 'app.asar.unpacked');
+  }
   const userDataPath = app.getPath('userData');
   
   // Ensure the user data directory exists

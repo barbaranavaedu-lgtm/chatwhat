@@ -35,7 +35,10 @@
       "backend/package.json",
       "frontend/dist/**/*"
     ],
-    "asar": false,
+    "asar": true,
+    "asarUnpack": [
+      "backend/**/*"
+    ],
     "win": {
       "target": "nsis"
     },
