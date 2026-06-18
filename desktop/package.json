@@ -37,7 +37,9 @@
     ],
     "asar": true,
     "asarUnpack": [
-      "backend/**/*"
+      "backend/server.js",
+      "backend/database.js",
+      "backend/package.json"
     ],
     "win": {
       "target": "nsis"
