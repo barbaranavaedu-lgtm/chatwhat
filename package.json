@@ -1,0 +1,16 @@
+{
+  "name": "whatsapp-chatbot-bulk-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:backend": "pnpm --filter backend dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "dev:desktop": "pnpm --filter desktop dev",
+    "build:frontend": "pnpm --filter frontend build",
+    "start": "pnpm build:frontend && pnpm dev:desktop",
+    "dist": "pnpm build:frontend && pnpm --filter desktop dist"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7"
+  }
+}

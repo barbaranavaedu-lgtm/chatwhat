@@ -1,0 +1,16 @@
+packages:
+  - 'backend'
+  - 'frontend'
+  - 'desktop'
+
+allowBuilds:
+  electron: true
+  electron-winstaller: true
+  puppeteer: true
+  sqlite3: true
+
+onlyBuiltDependencies:
+  - electron
+  - electron-winstaller
+  - puppeteer
+  - sqlite3

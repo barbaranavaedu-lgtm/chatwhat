@@ -1,0 +1,50 @@
+{
+  "name": "desktop",
+  "version": "1.0.0",
+  "description": "Desktop wrapper for WhatsApp Chatbot & Bulk Dashboard",
+  "main": "main.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "dist": "node copy-files.js && electron-builder"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "whatsapp-web.js": "^1.26.0",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "electron": "31.7.7",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.chatwhat.app",
+    "productName": "ChatWhat",
+    "directories": {
+      "output": "dist-installer"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "loading.html",
+      "backend/server.js",
+      "backend/database.js",
+      "backend/package.json",
+      "frontend/dist/**/*"
+    ],
+    "asar": false,
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ChatWhat"
+    }
+  }
+}
