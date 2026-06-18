@@ -40,6 +40,7 @@
       "backend/server.js",
       "backend/database.js",
       "backend/package.json",
+      "frontend/dist/**/*",
       "node_modules/**/*"
     ],
     "win": {
